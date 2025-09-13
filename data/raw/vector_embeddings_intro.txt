@@ -1,0 +1,4 @@
+Embeddings convert text into vectors where distances reflect meaning.
+Sentence-transformers produce sentence-level embeddings suitable for retrieval.
+Nearest-neighbor search finds documents with vectors close to the query.
+

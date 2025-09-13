@@ -1,0 +1,7 @@
+Q: Is Chroma cloud or local?
+A: It can run fully local with on-disk persistence.
+Q: What do I store?
+A: Documents, metadatas, and their embeddings in a collection.
+Q: How do I search?
+A: Query with an embedding and get the nearest neighbors.
+

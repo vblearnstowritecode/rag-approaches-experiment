@@ -1,0 +1,14 @@
+# qid	query	relevant_files
+q1	what is transformers attention?	attn_notes.txt;transformers_intro.txt
+q2	install chroma locally	chroma_setup.txt
+q3	bm25 vs dense retrieval	bm25_dense_compare.txt;retrieval_overview.txt
+q4	what is bm25	bm25_basics.txt
+q5	how does bm25 work	bm25_basics.txt
+q6	what are vector embeddings	vector_embeddings_intro.txt
+q7	dense retrieval meaning	vector_embeddings_intro.txt;retrieval_overview.txt
+q8	how to create chroma collection	chroma_setup.txt
+q9	how to query chroma	chroma_setup.txt
+q10	is chroma local database	chroma_faq.txt
+q11	transformers basics	transformers_intro.txt
+q12	self attention explanation	attn_notes.txt;transformers_intro.txt
+q13	what is information retrieval overview	retrieval_overview.txt

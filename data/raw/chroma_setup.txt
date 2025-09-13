@@ -1,0 +1,5 @@
+Chroma is a local vector database for embeddings.
+Install with uv and import chromadb in Python.
+Create a collection, upsert embeddings, then query by similarity.
+Persistence can be configured to store data on disk.
+

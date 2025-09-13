@@ -1,0 +1,4 @@
+BM25 ranks documents by term frequency, document length, and term rarity.
+It rewards repeated query terms but normalizes for long documents.
+Stopwords usually contribute little because they appear in many documents.
+

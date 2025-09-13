@@ -1,0 +1,5 @@
+Retrieval systems map a query to a ranked list of documents.
+Sparse methods use inverted indexes over tokens.
+Dense methods store embeddings and search by nearest neighbors.
+Evaluation commonly uses Hit@k, MRR, and NDCG.
+

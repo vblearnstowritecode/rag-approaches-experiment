@@ -1,0 +1,4 @@
+Transformers process text using attention, not recurrence.
+They read a whole sequence at once and learn which words relate.
+This parallelism speeds training and improves long-range context handling.
+

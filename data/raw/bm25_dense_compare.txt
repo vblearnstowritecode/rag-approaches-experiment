@@ -1,0 +1,4 @@
+BM25 excels when queries use the same keywords as the documents.
+Dense (vector) retrieval shines when language differs but meaning matches.
+Hybrid methods can mix scores to cover both precision and semantic recall.
+

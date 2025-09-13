@@ -1,0 +1,4 @@
+Attention scores highlight which tokens should focus on which others.
+Scaled dot-product attention computes query–key similarity, then weights values.
+Multi-head attention lets the model look at different relations in parallel.
+

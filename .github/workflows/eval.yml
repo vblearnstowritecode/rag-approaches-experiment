@@ -1,0 +1,63 @@
+name: eval
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv (Python + uv)
+        uses: astral-sh/setup-uv@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          uv venv .venv
+          . .venv/bin/activate
+          uv pip install -U pip
+          uv pip install rank-bm25 chromadb sentence-transformers pytest black ruff
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+          key: hf-${{ runner.os }}-${{ hashFiles('src/**', 'data/**', 'scripts/**', 'tests/**') }}
+          restore-keys: |
+            hf-${{ runner.os }}-
+
+      - name: Build vector index
+        run: |
+          . .venv/bin/activate
+          python -m src.vector.index data/raw --persist data/chroma --name docs
+
+      - name: Run evals and write CSVs
+        run: |
+          . .venv/bin/activate
+          python -m scripts.eval \
+            --queries data/queries.tsv \
+            --k 3 \
+            --methods bm25 vector rrf cross \
+            --persist data/chroma \
+            --name docs \
+            --input-dir data/raw \
+            --candidates 20 \
+            --show 1 \
+            --out-csv eval_results.csv \
+            --summary-csv eval_summary.csv
+
+      - name: Upload CSV artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-csvs
+          path: |
+            eval_results.csv
+            eval_summary.csv
+
